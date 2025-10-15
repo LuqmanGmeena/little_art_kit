@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Little Artist Kit{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'studio/css/styles.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-warning sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center fw-bold text-warning" href="/">
+      <img src="{% static 'studio/images/logo.png' %}" alt="Little Artist Kit Logo" width="40" height="40" class="me-2 rounded-circle">
+      Little Artist Kit
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="nav" class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="/studio/gallery/">Gallery</a></li>
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="/studio/canvas/">Canvas</a></li>
+          <li class="nav-item"><a class="nav-link" href="/studio/upload/">Upload</a></li>
+          <li class="nav-item"><a class="nav-link" href="/studio/my/">My Art</a></li>
+        {% endif %}
+      </ul>
+
+      <ul class="navbar-nav">
+        {% if user.is_authenticated %}
+          <li class="nav-item"><span class="navbar-text me-3 text-light">Hi, {{ user.username }}!</span></li>
+          <li class="nav-item"><a class="btn btn-sm btn-outline-warning" href="/accounts/logout/">Logout</a></li>
+        {% else %}
+          <li class="nav-item"><a class="btn btn-sm btn-warning me-2" href="/studio/signup/">Sign Up</a></li>
+          <li class="nav-item"><a class="btn btn-sm btn-outline-light" href="/accounts/login/">Login</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-4">
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} shadow-sm">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="text-center text-muted py-4 border-top border-warning">
+  <small>© 2025 <span class="text-warning">Little Artist Kit</span> – Built with Django</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

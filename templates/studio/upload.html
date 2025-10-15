@@ -1,0 +1,65 @@
+{% extends "studio/base.html" %}
+{% block title %}Upload · Little Artist Kit{% endblock %}
+{% block content %}
+
+<style>
+  .upload-box {
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.1);
+    color: #f1f1f1;
+    max-width: 500px;
+    margin: 50px auto;
+  }
+
+  label {
+    color: #ffcc00;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  input, select {
+    color: #000;
+    background: #fff;
+  }
+
+  .form-check-label {
+    color: #ddd;
+  }
+
+  .btn-warning {
+    font-weight: 600;
+    color: #000;
+  }
+
+  .btn-warning:hover {
+    background: #ffc400;
+    color: #000;
+    box-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+  }
+</style>
+
+<div class="upload-box">
+  <h4 class="text-warning mb-3">📤 Upload Artwork</h4>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="id_title">Title</label>
+      {{ form.title }}
+    </div>
+    <div class="mb-3">
+      <label for="id_image">Image</label>
+      {{ form.image }}
+    </div>
+    <div class="form-check mb-3">
+      {{ form.is_public }}
+      <label class="form-check-label" for="id_is_public">Public?</label>
+    </div>
+    <button type="submit" class="btn btn-warning w-100">Upload</button>
+  </form>
+</div>
+
+{% endblock %}

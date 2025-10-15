@@ -1,0 +1,111 @@
+{% extends "studio/base.html" %}
+{% load static %}
+
+{% block title %}Canvas · Little Artist Kit{% endblock %}
+{% block content %}
+
+<style>
+  /* ======= Responsive Canvas Styling ======= */
+  #draw {
+    background: #fff;
+    border: 2px solid #ffcc00;
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+    touch-action: none; /* allows finger drawing */
+  }
+
+  @media (max-width: 992px) {
+    .row.g-4 {
+      flex-direction: column;
+    }
+    .col-lg-8, .col-lg-4 {
+      width: 100%;
+    }
+    #draw {
+      height: 380px;
+    }
+  }
+
+  .card {
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    color: #f1f1f1;
+  }
+
+  label {
+    color: #ffcc00;
+    font-weight: 500;
+  }
+
+  .btn-warning {
+    font-weight: 600;
+    color: #000;
+  }
+
+  .btn-outline-secondary {
+    color: #ddd;
+  }
+
+  .btn-outline-secondary:hover {
+    background: #333;
+    color: #fff;
+  }
+</style>
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-8">
+    <div class="card p-3">
+      <canvas id="draw" width="900" height="900" class="w-100 border rounded"></canvas>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card p-3">
+      <h5 class="text-warning mb-3">🎨 Tools</h5>
+
+      <div class="mb-3">
+        <label>Color</label>
+        <input type="color" id="color" class="form-control form-control-color" value="#ffcc00">
+      </div>
+
+      <div class="mb-3">
+        <label>Brush Size</label>
+        <input type="range" id="size" class="form-range" min="1" max="50" value="6">
+      </div>
+
+      <div class="mb-3">
+        <label>Title (optional)</label>
+        <input type="text" id="title" class="form-control" placeholder="My masterpiece">
+      </div>
+
+      <div class="d-grid gap-2">
+        <button id="clear" class="btn btn-outline-secondary">🧽 Clear Board</button>
+        <button id="save" class="btn btn-warning">💾 Save Artwork</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'studio/js/canvas.js' %}"></script>
+<script>
+  const saveBtn = document.getElementById('save');
+  saveBtn.addEventListener('click', async () => {
+    const canvas = document.getElementById('draw');
+    const dataURL = canvas.toDataURL('image/png');
+    const title = document.getElementById('title').value;
+    const form = new FormData();
+    form.append('data_url', dataURL);
+    form.append('title', title);
+    const res = await fetch('/studio/canvas/save/', {
+      method: 'POST',
+      headers: {'X-CSRFToken': '{{ csrf_token }}'},
+      body: form
+    });
+    if (res.redirected) window.location = res.url;
+  });
+</script>
+
+{% endblock %}

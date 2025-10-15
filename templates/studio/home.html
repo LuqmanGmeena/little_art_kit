@@ -1,0 +1,30 @@
+{% extends "studio/base.html" %}
+{% block title %}Home · Little Artist Kit{% endblock %}
+{% block content %}
+  <div class="text-center mb-4">
+    <h1 class="text-warning">Welcome to Little Artist Kit</h1>
+    <p class="lead">Draw on canvas, upload art, and share with the world.</p>
+    {% if not user.is_authenticated %}
+      <a class="btn btn-warning" href="/studio/signup/">Get Started</a>
+    {% else %}
+      <a class="btn btn-warning" href="/studio/canvas/">Open Canvas</a>
+    {% endif %}
+  </div>
+
+  <h4 class="mb-3">Latest Public Art</h4>
+  <div class="row g-3">
+    {% for art in latest %}
+      <div class="col-6 col-md-3">
+        <div class="card h-100 shadow-sm">
+          <img src="{{ art.image.url }}" class="card-img-top" alt="{{ art.title }}">
+          <div class="card-body">
+            <h6 class="card-title">{{ art.title|default:"Untitled" }}</h6>
+            <a class="stretched-link" href="/studio/art/{{ art.pk }}/"></a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No public artwork yet. Be the first!</p>
+    {% endfor %}
+  </div>
+{% endblock %}

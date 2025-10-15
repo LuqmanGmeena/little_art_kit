@@ -1,0 +1,25 @@
+{% extends "studio/base.html" %}
+{% block title %}My Art · Little Artist Kit{% endblock %}
+{% block content %}
+  <h3 class="mb-3">My Artwork</h3>
+  <div class="row g-3">
+    {% for art in arts %}
+      <div class="col-6 col-md-3">
+        <div class="card h-100 shadow-sm position-relative">
+          <img src="{{ art.image.url }}" class="card-img-top" alt="{{ art.title }}">
+          <div class="card-body">
+            <h6 class="card-title">{{ art.title|default:"Untitled" }}</h6>
+            <div class="d-flex gap-2">
+              <a class="btn btn-sm btn-outline-secondary" href="/studio/art/{{ art.pk }}/">Open</a>
+              <form method="post" action="/studio/art/{{ art.pk }}/delete/">{% csrf_token %}
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>You haven't uploaded any artwork yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

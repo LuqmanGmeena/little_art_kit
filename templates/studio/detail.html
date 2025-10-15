@@ -1,0 +1,14 @@
+{% extends "studio/base.html" %}
+{% block title %}Artwork · Little Artist Kit{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card p-3">
+        <img src="{{ art.image.url }}" class="img-fluid rounded mb-3" alt="{{ art.title }}">
+        <h3>{{ art.title|default:"Untitled" }}</h3>
+        <p class="text-muted">by {{ art.created_by.username }} • {{ art.created_at|date:"M d, Y H:i" }}</p>
+        <a class="btn btn-outline-secondary" href="/studio/gallery/">Back to Gallery</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}
